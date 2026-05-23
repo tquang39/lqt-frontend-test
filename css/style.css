@@ -1,0 +1,504 @@
+﻿/* nhung optima */
+@font-face {
+    font-family: "Optima";
+    src: url(../assets/fonts/OPTIMA.TTF) format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* nhung optima nova lt pro */
+@font-face {
+    font-family: "Optima nova LT Pro";
+    src: url(../assets/fonts/OptimaNovaLTProRegular.otf) format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+  /* colors */
+  --text-dark: #1E1E1E;
+  --text-brown-1: #402C22;
+  --text-brown-2: #462B20;
+  --bg-white: #FFFFFF;
+
+  /* fonts */
+  --font-heading-1: 'Poppins', sans-serif;
+  --font-btn: 'Be Vietnam Pro', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+  --font-optima: 'Optima', sans-serif; 
+  --font-optima-nova: 'Optima nova LT Pro', sans-serif;
+}
+
+/* reset co ban */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =================================================================================
+============================Layout cho Section 1===============================
+===================================================================================== */
+.sec-bike {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    column-gap: 19px;
+    row-gap: 27px;
+    max-width: 1920px; 
+    margin: 0 auto; 
+    padding: 35px 164px;
+}
+
+
+.bike-main {
+    grid-row: span 2; 
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(221, 212, 197, 0.00) 0%, #8E887E 100%);
+    padding: 55px 55px 55px 40px;
+    position: relative; 
+    display: flex;
+    flex-direction: column;
+    min-height: 900px; 
+    overflow: hidden; 
+}
+
+.bike-main__badge {
+    color: var(--Text, #1E1E1E);
+    font-family: var(--font-heading-1);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 142%; /* 21.3px */
+    opacity: 0.4;
+    text-transform: uppercase;
+    z-index: 2; 
+}
+
+.bike-main__title {
+    color: var(--bg-white);
+    font-family: var(--font-heading-1);
+    font-size: 31px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 120%; /* 37.2px */
+    letter-spacing: -0.93px;
+    margin-top: auto;
+    z-index: 2; 
+}
+
+.bike-main__title--highlight {
+    display: block; 
+    font-size: 150px;
+    line-height: 0.5; 
+    letter-spacing: -10.5px;
+    margin-top: 50px; 
+    transform: translateX(-10px); 
+}
+
+.bike-main__img {
+    position: absolute;
+    bottom: 0%; 
+    left: 50%;
+    transform: translateX(-50%); 
+    width: 90%; 
+    z-index: 1; 
+}
+
+/* Style cho khoi tren ben phai */
+.bike-features {
+    background-color: #F7F7F8;
+    border-radius: 20px;
+    padding: 60px 40px;
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.bike-features__title {
+    font-family: var(--font-heading-1); /* Poppins */
+    font-size: 31px;
+    font-weight: 500;
+    color: var(--text-dark);
+    text-align: center;
+    line-height: 120%; /* 37.2px */
+    letter-spacing: -0.93px;
+    margin-bottom: 109px;
+}
+
+.bike-features__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 20px; 
+    gap: 30px;
+}
+
+.feature-item {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.feature-item img {
+    height: 32px;
+    margin-bottom: 16px;
+}
+
+.feature-item p {
+    font-family: var(--font-btn);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text-dark);
+}
+
+.feature-divider {
+    width: 1px;
+    height: 132px;
+    background-color: rgba(0, 0, 0, 0.11);
+}
+
+/* khoi duoi ben phai */
+.bike-rider {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%; 
+}
+
+.bike-rider__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.btn-shop {
+    position: absolute; 
+    background-color: #827C6C80;
+    backdrop-filter: blur(8px); 
+    color: var(--bg-white);
+    font-family: var(--font-btn); /* Be Vietnam Pro */
+    padding: 16px 24px;
+    border-radius: 56px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-shop:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.05); 
+}
+
+/* =================================================================================
+============================Layout cho section 2===============================
+===================================================================================== */
+
+.sec-chair {
+    display: grid;
+    grid-template-columns: 498px minmax(0, 1fr);
+    column-gap: 99px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 76px 0 119px 59px;
+    overflow: hidden;
+}
+
+
+.chair-info__badge {
+    color: var(--Text, #402C22);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 20px; 
+    opacity: 0.7;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 24px; 
+    padding-top: 50px;
+}
+
+.chair-info__title {
+    color: var(--Text, #402C22);
+    font-family: Optima;
+    font-size: 63px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 106%; 
+    letter-spacing: -1.26px;
+    text-align: left;
+    margin-bottom: 59px; 
+}
+
+.chair-info__component {
+    display: flex;
+    flex-direction: column;
+}
+
+.component-item {
+    color: var(--Text, #402C22);
+    border-bottom: 1px solid #D9D5D3;
+    padding: 20px 0;
+}
+
+.component-item:last-child {
+    border-bottom: none;
+}
+
+.component-item__header {
+    font-family: "Optima nova LT Pro";
+    font-size: 22px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 122%; /* 26.84px */
+    letter-spacing: -0.44px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    list-style: none; 
+}
+
+.component-item__header::-webkit-detail-marker {
+    display: none; 
+}
+
+
+.component-item .icon-minus {
+    display: none;
+}
+
+.component-item[open] .icon-plus {
+    display: none;
+}
+
+.component-item[open] .icon-minus {
+    display: block;
+}
+
+.component-item__content {
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 23px;
+    opacity: 0.8;
+    margin-top: 12px;
+    padding-right: 40px;
+}
+
+.chair-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 764fr) minmax(0, 553fr);
+    gap: 16px;
+    width: 100%;
+    align-items: start;
+}
+
+.chair-gallery__item-1 {
+    height: 851px;
+}
+
+.chair-gallery__item-2 {
+    height: 551px;
+}
+
+.chair-gallery__img {
+    width: 100%;
+    height: 100%;     
+    object-fit: cover;         
+    object-position: center; 
+}
+
+/* =================================================================================
+============================Layout cho section 3===============================
+===================================================================================== */
+
+.sec-wedding {
+    position: relative;
+    min-height: 1190px;
+    background-color: #FFF9F5;
+    color: var(--text-brown-2);
+    overflow: hidden;
+    padding-top: 32px;
+}
+
+/* HIGHLIGHT */
+.wedding-highlight {
+    width: calc(100% - 191px);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+}
+
+.wedding-highlight__line {
+    flex: 1;
+    height: 1px;
+    background-color: #F3EAE5;
+}
+
+.wedding-highlight__text {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 24px;
+    opacity: 0.85;
+    color: var(--text-brown-2);
+    white-space: nowrap;
+}
+
+/* CONTENTS */
+.wedding-content {
+    width: 636px;
+    margin: 90px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 56px;
+    text-align: center;
+}
+
+/* CONTENTS - BLOCK */
+
+.wedding-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+}
+
+.wedding-block__title {
+    font-family: var(--font-serif);
+    font-size: 58px;
+    font-weight: 400;
+    line-height: 61px;
+    letter-spacing: -1px;
+    color: var(--text-brown-2);
+}
+
+/* CONTENTS - TAG */
+
+.wedding-block__tags {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 34.5px;
+    flex-wrap: nowrap;
+    width: max-content;
+    max-width: calc(100vw - 40px);
+}
+
+.wedding-block__tag {
+    position: relative;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 24px;
+    color: var(--text-brown-2);
+    cursor: pointer;
+    opacity: 0.4;
+    white-space: nowrap;
+}
+
+.wedding-block__tag.is-active {
+    opacity: 1;
+}
+
+.wedding-block__tag + .wedding-block__tag::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 20px;
+    margin-right: 14px;
+    vertical-align: middle;
+    background-color: var(--text-brown-2);
+}
+
+/* CONTENTS - DESC */
+.wedding-block__descs {
+    width: 100%;
+    margin-top: 18.5px;
+}
+
+.wedding-block:last-child .wedding-block__descs {
+    margin-top: 16px;
+    
+}
+
+.wedding-block__desc {
+    display: none;
+    margin: 0 auto;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 25px;
+    color: var(--text-brown-2);
+    opacity: 0.85;
+    text-align: center;
+}
+
+.wedding-block__desc.is-active {
+    display: block;
+}
+
+.wedding-divider {
+    width: 160px;
+    height: 1px;
+    background-color: var(--text-brown-2);
+}
+
+.wedding-img {
+    position: absolute;
+    display: block;
+    object-fit: cover;
+}
+
+.wedding-img--left-1 {
+    width: 183px;
+    height: 257px;
+    left: 113px;
+    top: 210px;
+}
+
+.wedding-img--left-2 {
+    width: 253px;
+    height: 363px;
+    left: 169px;
+    top: 646px;
+}
+
+.wedding-img--right-1 {
+    width: 274px;
+    height: 385px;
+    right: 117px;
+    top: 168px;
+}
+
+.wedding-img--right-2 {
+    width: 183px;
+    height: 257px;
+    right: 274px;
+    top: 710px;
+}
