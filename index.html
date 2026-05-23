@@ -9,11 +9,8 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:ital,
-                opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,
+                wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 </head>
 <body>
@@ -53,7 +50,10 @@
         </div>
 
         <div class="bike-rider">
-            <img src="assets/image/img-bike-riding.png" alt="Rider" class="bike-rider__img">
+            <picture>
+                <source media="(max-width: 767px)" srcset="assets/image/img-bike-rear-mobile.png">
+                <img src="assets/image/img-bike-riding.png" alt="Rider" class="bike-rider__img">
+            </picture>
             <a href="#" class="btn-shop">Shop all</a>
         </div>
     </section>

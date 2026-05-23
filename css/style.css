@@ -250,9 +250,9 @@
 }
 
 .component-item {
-    color: var(--Text, #402C22);
+    color: var(--text-brown-1);
     border-bottom: 1px solid #D9D5D3;
-    padding: 20px 0;
+    padding: 16px 0;
 }
 
 .component-item:last-child {
@@ -266,18 +266,26 @@
     font-weight: 400;
     line-height: 122%; /* 26.84px */
     letter-spacing: -0.44px;
-
     display: flex;
     justify-content: space-between;
     align-items: center;
     cursor: pointer;
     list-style: none; 
+    transition: opacity 0.25s ease, padding-left 0.25s ease;
 }
 
-.component-item__header::-webkit-detail-marker {
+.component-item__header:hover {
+    opacity: 0.72;
+    padding-left: 6px;
+}
+
+.component-item__header::-webkit-details-marker {
     display: none; 
 }
 
+.component-item__header::marker {
+    content: "";
+}
 
 .component-item .icon-minus {
     display: none;
@@ -289,6 +297,7 @@
 
 .component-item[open] .icon-minus {
     display: block;
+    
 }
 
 .component-item__content {
@@ -300,6 +309,18 @@
     opacity: 0.8;
     margin-top: 12px;
     padding-right: 40px;
+    animation: chairContentIn 0.9s ease both;
+}
+
+@keyframes chairContentIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
 }
 
 .chair-gallery {
@@ -420,10 +441,32 @@
     cursor: pointer;
     opacity: 0.4;
     white-space: nowrap;
+    transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.wedding-block__tag::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.28s ease;
+}
+
+.wedding-block__tag:hover {
+    opacity: 0.7;
 }
 
 .wedding-block__tag.is-active {
     opacity: 1;
+}
+
+.wedding-block__tag.is-active::after {
+    transform: scaleX(1);
 }
 
 .wedding-block__tag + .wedding-block__tag::before {
@@ -455,12 +498,24 @@
     font-weight: 400;
     line-height: 25px;
     color: var(--text-brown-2);
-    opacity: 0.85;
+    opacity: 0;
     text-align: center;
 }
 
 .wedding-block__desc.is-active {
     display: block;
+    animation: weddingFadeUp 0.35s ease forwards;
+}
+
+@keyframes weddingFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 0.85;
+        transform: translateY(0);
+    }
 }
 
 .wedding-divider {
@@ -501,4 +556,560 @@
     height: 257px;
     right: 274px;
     top: 710px;
+}
+
+/* =================================================================================
+============================Layout cho section Mobile===============================
+===================================================================================== */
+
+
+@media (max-width: 759px) {
+    /* RESPONSIVE SECTION BIKE */
+    .sec-bike {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 14px 23px;
+    }
+
+    /* BIKE - MAIN */
+
+    .bike-main {
+        grid-row: auto;
+        min-height: 376px;
+        height: 375px;
+        border-radius: 20px;
+        padding: 29px 32px 28px;
+        background: linear-gradient(180deg, rgba(159, 169, 160, 0.00) 0%, #AEB5AA 100%);    
+        overflow: hidden;
+    }
+
+    .bike-main__badge {
+        font-family: var(--font-btn);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 142%;
+        opacity: 0.4;
+        text-transform: uppercase;
+    }
+
+    .bike-main__title {
+        margin-top: auto;
+        font-family: var(--font-btn);
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.75px;
+    }
+
+    .bike-main__title--highlight {
+        font-size: 80px;
+        line-height: 54px;
+        letter-spacing: -3.2px;
+        margin-top: 8px;
+        transform: translateX(-9px);
+    }
+
+    .bike-main__img {
+        /* width: 88%;
+        bottom: -15px; */
+        width: 87%;
+        max-width: none;
+        left: 7.3%;
+        top: 98px;
+        bottom: auto;
+        transform: none;
+    }
+
+    /* BIKE - FEATURES */
+
+    .bike-features {
+        height: 361px;
+        border-radius: 20px;
+        padding: 29px 25px 0;
+        background-color: #F7F7F8;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .bike-features__title {
+        font-family: var(--font-btn);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 120%;
+        letter-spacing: -0.66px;
+        margin-bottom: 27px;
+    }
+
+    .bike-features__list {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 0;
+        padding: 0;
+    }
+
+    .feature-divider {
+        width: 100%;
+        height: 1px;
+        background: rgba(0, 0, 0, 0.11);
+    }
+
+    .feature-item {
+        min-height: 80px;
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: center;
+        text-align: left;
+        padding: 0;
+    }
+
+    .feature-item img {
+        height: 48px;
+        width: 48px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .feature-item p {
+        max-width: 100%;
+        margin-left: 86px;
+        font-family: var(--font-heading-1);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 130%;
+        letter-spacing: -0.34px;
+        color: #1E232B;
+    }
+
+    /* BIKE - RIDER */
+    .bike-rider {
+        height: 243px;
+        border-radius: 20px;
+    }
+
+    .bike-rider picture {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    .bike-rider__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        
+    }
+
+    .btn-shop {
+        width: 124px;
+        height: 46px;
+        padding: 0 24px;
+        border-radius: 56px;
+        background-color: #0F61FF;
+        color: #FFFFFF;
+        font-family: var(--font-btn);
+        font-size: 16px;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* RESPONSIVE SECTION CHAIR */
+    .sec-chair {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 47px 20px 0 19px;
+        overflow: hidden;
+    }
+
+    .chair-info {
+        display: contents;
+    }
+
+    .chair-info__badge {
+        order: 1;
+        padding-top: 0;
+        margin: 0 0 12px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        opacity: 0.7;
+    }
+
+    .chair-info__title {
+        order: 2;
+        max-width: 100%;
+        margin: 0 0 13px;
+        font-family: var(--font-optima-nova);
+        font-size: 33px;
+        font-weight: 400;
+        line-height: 38px;
+        letter-spacing: -1.32px;
+    }
+
+    .chair-info__title br {
+        display: none;
+    }
+
+    .chair-gallery {
+        order: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .chair-gallery__item-1 {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 337 / 375;
+    }
+
+    .chair-gallery__item-2 {
+        width: 249px;
+        max-width: 74%;
+        height: auto;
+        aspect-ratio: 249 / 248;
+    }
+
+    .chair-gallery__img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .chair-info__component {
+        order: 4;
+        width: 100%;
+        margin-top: 28px;
+    }
+
+    .component-item {
+        padding: 0;
+        border-bottom: 1px solid #D9D5D3;
+    }
+
+    .component-item:last-child {
+        border-bottom: 1px solid #D9D5D3;
+    }
+
+    .component-item__header {
+        min-height: 44px;
+        font-family: var(--font-optima-nova);
+        font-size: 19px;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: -0.76px;
+        padding: 0;
+    }
+
+    .component-item[open] .component-item__header {
+        min-height: 34px;
+        align-items: flex-start;
+    }
+
+    .component-item__header:hover {
+        opacity: 1;
+        padding-left: 0;
+    }
+
+    .component-item__header img {
+        width: 12px;
+        height: 12px;
+    }
+
+    .component-item__content {
+        margin-top: 0;
+        padding: 0 0 25px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 500;
+        line-height: 22px;
+        opacity: 0.75;
+    }
+
+    .component-item__content p {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* RESPONSIVE SECTION WEDDING */
+    .sec-wedding {
+        min-height: auto;
+        padding: 8px 0 68px;
+        background-color: #FFF9F5;
+        overflow: hidden;
+    }
+
+    .wedding-img {
+        display: none;
+    }
+
+    .wedding-divider {
+        display: none;
+    }
+
+    .wedding-highlight {
+        width: 348px;
+        max-width: calc(100% - 28px);
+        margin: 0 auto;
+        gap: 12px;
+        overflow: hidden;
+    }
+
+    .wedding-highlight__line {
+        flex: 0 0 99px;
+        height: 1px;
+        background-color: #F3EAE5;
+    }
+
+    .wedding-highlight__text {
+        font-size: 18px;
+        line-height: 23px;
+        color: #693521;
+        opacity: 1;
+        white-space: nowrap;
+    }
+
+    .wedding-content {
+        width: 100%;
+        max-width: 375px;
+        margin: 51px auto 0;
+        gap: 69px;
+    }
+
+    .wedding-block {
+        width: 100%;
+        gap: 0;
+    }
+
+    .wedding-block__title {
+        font-size: 31px;
+        line-height: 32px;
+        letter-spacing: -0.8px;
+        text-align: center;
+    }
+
+    .wedding-block__tags {
+        width: 348px;
+        max-width: calc(100vw - 28px);
+        margin-top: 25px;
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+
+    .wedding-block__tags::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wedding-block__tag {
+        flex: 0 0 auto;
+        font-size: 16px;
+        line-height: 23px;
+        white-space: nowrap;
+        opacity: 0.5;
+    }
+
+    .wedding-block__tag.is-active {
+        opacity: 1;
+    }
+
+    .wedding-block__tag + .wedding-block__tag::before {
+        height: 29px;
+        margin: 0 8px;
+        background-color: rgba(70, 43, 32, 0.16);
+    }
+
+    .wedding-block__descs {
+        width: 347px;
+        max-width: calc(100vw - 28px);
+        margin-top: 16px;
+    }
+
+    .wedding-block__desc {
+        font-size: 13px;
+        line-height: 21px;
+        font-weight: 400;
+        text-align: center;
+    }
+
+    .wedding-block__desc.is-active {
+        display: block;
+        animation: weddingFadeUp 0.28s ease forwards;
+    }
+}
+
+@media (min-width: 760px) and (max-width: 1281px) {
+    .sec-bike {
+        display: flex;
+        flex-direction: column;
+        width: min(100% - 48px, 720px);
+        margin: 0 auto;
+        padding: 32px 0;
+        gap: 20px;
+    }
+
+    .bike-main,
+    .bike-features,
+    .bike-rider {
+        width: 100%;
+    }
+
+    .bike-main {
+        min-height: 520px;
+        height: 520px;
+    }
+
+    .bike-rider {
+        height: 360px;
+    }
+
+    .sec-chair {
+        display: flex;
+        flex-direction: column;
+        width: min(100% - 48px, 720px);
+        margin: 0 auto;
+        padding: 64px 0;
+    }
+
+    .chair-info {
+        display: contents;
+    }
+
+    .chair-info__badge {
+        order: 1;
+    }
+
+    .chair-info__title {
+        order: 2;
+        font-size: clamp(42px, 6vw, 56px);
+        line-height: 1.08;
+    }
+
+    .chair-gallery {
+        order: 3;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .chair-gallery__item-1,
+    .chair-gallery__item-2 {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 337 / 375;
+    }
+
+    .chair-info__component {
+        order: 4;
+        width: 100%;
+        margin-top: 32px;
+    }
+
+    .wedding-img {
+        display: none;
+    }
+
+    .sec-wedding {
+        min-height: auto;
+        padding-bottom: 88px;
+    }
+
+    .wedding-content {
+        width: min(100% - 48px, 680px);
+    }
+
+    .wedding-block__tags {
+        width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        align-items: center;
+        /* justify-content: flex-start; */
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+    }
+
+    .wedding-block__tags::-webkit-scrollbar {
+        display: none;
+    }
+
+    .wedding-block__tag {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+}
+
+@media (min-width: 1282px) and (max-width: 1439px) {
+    .sec-bike {
+        padding-left: 64px;
+        padding-right: 64px;
+    }
+
+    .sec-chair {
+        grid-template-columns: 420px minmax(0, 1fr);
+        column-gap: 56px;
+        padding-left: 48px;
+    }
+
+    .chair-info__title {
+        font-size: 54px;
+    }
+
+    .wedding-img {
+        transform: scale(0.85);
+    }
+}
+
+@media (max-width: 359px) {
+    .sec-bike,
+    .sec-chair,
+    .sec-wedding {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .bike-main,
+    .bike-features,
+    .bike-rider {
+        border-radius: 14px;
+    }
+
+    .bike-main__title--highlight {
+        font-size: 64px;
+        line-height: 48px;
+    }
+
+    .chair-info__title {
+        font-size: 29px;
+        line-height: 34px;
+    }
+
+    .wedding-block__title {
+        font-size: 28px;
+        line-height: 31px;
+    }
+
+    .wedding-highlight__line {
+        display: none;
+    }
 }
