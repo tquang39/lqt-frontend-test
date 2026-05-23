@@ -1,4 +1,16 @@
-﻿/* nhung optima */
+﻿/* ========================================= 
+   1. fonts embedding
+   2. CSS variables & global reset
+   3. section 1: bike Layout
+   4. section 2: chair Layout
+   5. section 3: wedding Layout
+   6. responsive
+========================================= */
+
+
+/* =========================================
+   1. FONTS EMBEDDING
+========================================= */
 @font-face {
     font-family: "Optima";
     src: url(../assets/fonts/OPTIMA.TTF) format("truetype");
@@ -7,7 +19,6 @@
     font-display: swap;
 }
 
-/* nhung optima nova lt pro */
 @font-face {
     font-family: "Optima nova LT Pro";
     src: url(../assets/fonts/OptimaNovaLTProRegular.otf) format("truetype");
@@ -16,14 +27,11 @@
     font-display: swap;
 }
 
-:root {
-  /* colors */
-  --text-dark: #1E1E1E;
-  --text-brown-1: #402C22;
-  --text-brown-2: #462B20;
-  --bg-white: #FFFFFF;
+/* =========================================
+   2. CSS VARIABLES & GLOBAL RESET
+========================================= */
 
-  /* fonts */
+:root {
   --font-heading-1: 'Poppins', sans-serif;
   --font-btn: 'Be Vietnam Pro', sans-serif;
   --font-body: 'Inter', sans-serif;
@@ -32,16 +40,15 @@
   --font-optima-nova: 'Optima nova LT Pro', sans-serif;
 }
 
-/* reset co ban */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* =================================================================================
-============================Layout cho Section 1===============================
-===================================================================================== */
+/* =========================================
+    3. SECTION 1: BIKE LAYOUT
+========================================= */
 .sec-bike {
     display: grid;
     grid-template-columns: 1fr 1fr; 
@@ -52,7 +59,7 @@
     padding: 35px 164px;
 }
 
-
+/* bike main */
 .bike-main {
     grid-row: span 2; 
     border-radius: 20px;
@@ -66,7 +73,7 @@
 }
 
 .bike-main__badge {
-    color: var(--Text, #1E1E1E);
+    color: #1E1E1E;
     font-family: var(--font-heading-1);
     font-size: 15px;
     font-style: normal;
@@ -78,7 +85,7 @@
 }
 
 .bike-main__title {
-    color: var(--bg-white);
+    color: #FFFFFF;
     font-family: var(--font-heading-1);
     font-size: 31px;
     font-style: normal;
@@ -107,7 +114,7 @@
     z-index: 1; 
 }
 
-/* Style cho khoi tren ben phai */
+/* bike features */
 .bike-features {
     background-color: #F7F7F8;
     border-radius: 20px;
@@ -120,12 +127,12 @@
 }
 
 .bike-features__title {
-    font-family: var(--font-heading-1); /* Poppins */
+    font-family: var(--font-heading-1);
     font-size: 31px;
     font-weight: 500;
-    color: var(--text-dark);
+    color: #1E1E1E;
     text-align: center;
-    line-height: 120%; /* 37.2px */
+    line-height: 120%;
     letter-spacing: -0.93px;
     margin-bottom: 109px;
 }
@@ -157,7 +164,7 @@
     font-size: 14px;
     font-weight: 500;
     line-height: 1.4;
-    color: var(--text-dark);
+    color: #1E1E1E;
 }
 
 .feature-divider {
@@ -166,7 +173,7 @@
     background-color: rgba(0, 0, 0, 0.11);
 }
 
-/* khoi duoi ben phai */
+/* bike rider */
 .bike-rider {
     position: relative;
     border-radius: 20px;
@@ -187,7 +194,7 @@
     position: absolute; 
     background-color: #827C6C80;
     backdrop-filter: blur(8px); 
-    color: var(--bg-white);
+    color: #FFFFFF;
     font-family: var(--font-btn); /* Be Vietnam Pro */
     padding: 16px 24px;
     border-radius: 56px;
@@ -202,9 +209,9 @@
     transform: scale(1.05); 
 }
 
-/* =================================================================================
-============================Layout cho section 2===============================
-===================================================================================== */
+/* =========================================
+    4. SECTION 2: CHAIR LAYOUT
+========================================= */
 
 .sec-chair {
     display: grid;
@@ -217,9 +224,9 @@
     overflow: hidden;
 }
 
-
+/* chair info */
 .chair-info__badge {
-    color: var(--Text, #402C22);
+    color:#402C22;
     font-family: var(--font-body);
     font-size: 16px;
     font-style: normal;
@@ -233,8 +240,8 @@
 }
 
 .chair-info__title {
-    color: var(--Text, #402C22);
-    font-family: Optima;
+    color:#402C22;
+    font-family: var(--font-optima);
     font-size: 63px;
     font-style: normal;
     font-weight: 400;
@@ -250,7 +257,7 @@
 }
 
 .component-item {
-    color: var(--text-brown-1);
+    color: #402C22;
     border-bottom: 1px solid #D9D5D3;
     padding: 16px 0;
 }
@@ -260,7 +267,7 @@
 }
 
 .component-item__header {
-    font-family: "Optima nova LT Pro";
+    font-family: var(--font-optima-nova);
     font-size: 22px;
     font-style: normal;
     font-weight: 400;
@@ -287,6 +294,13 @@
     content: "";
 }
 
+.component-item__icon {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
 .component-item .icon-minus {
     display: none;
 }
@@ -296,12 +310,11 @@
 }
 
 .component-item[open] .icon-minus {
-    display: block;
-    
+    display: block;  
 }
 
 .component-item__content {
-    font-family: Inter;
+    font-family: var(--font-body);
     font-size: 16px;
     font-style: normal;
     font-weight: 500;
@@ -323,6 +336,7 @@
     }
 }
 
+/* chair gallery */
 .chair-gallery {
     display: grid;
     grid-template-columns: minmax(0, 764fr) minmax(0, 553fr);
@@ -346,20 +360,20 @@
     object-position: center; 
 }
 
-/* =================================================================================
-============================Layout cho section 3===============================
-===================================================================================== */
+/* =========================================
+    5. SECTION 3: WEDDING LAYOUT
+========================================= */
 
 .sec-wedding {
     position: relative;
     min-height: 1190px;
     background-color: #FFF9F5;
-    color: var(--text-brown-2);
+    color: #462B20;
     overflow: hidden;
     padding-top: 32px;
 }
 
-/* HIGHLIGHT */
+/* wedding highlight*/
 .wedding-highlight {
     width: calc(100% - 191px);
     margin: 0 auto;
@@ -372,7 +386,7 @@
 .wedding-highlight__line {
     flex: 1;
     height: 1px;
-    background-color: #F3EAE5;
+    background-color: #FFF9F5;
 }
 
 .wedding-highlight__text {
@@ -382,11 +396,11 @@
     font-weight: 400;
     line-height: 24px;
     opacity: 0.85;
-    color: var(--text-brown-2);
+    color: #462B20;
     white-space: nowrap;
 }
 
-/* CONTENTS */
+/* wedding content */
 .wedding-content {
     width: 636px;
     margin: 90px auto 0;
@@ -396,8 +410,6 @@
     gap: 56px;
     text-align: center;
 }
-
-/* CONTENTS - BLOCK */
 
 .wedding-block {
     display: flex;
@@ -412,10 +424,8 @@
     font-weight: 400;
     line-height: 61px;
     letter-spacing: -1px;
-    color: var(--text-brown-2);
+    color: #462B20;
 }
-
-/* CONTENTS - TAG */
 
 .wedding-block__tags {
     display: flex;
@@ -437,7 +447,7 @@
     font-size: 20px;
     font-weight: 400;
     line-height: 24px;
-    color: var(--text-brown-2);
+    color: #462B20;
     cursor: pointer;
     opacity: 0.4;
     white-space: nowrap;
@@ -476,10 +486,9 @@
     height: 20px;
     margin-right: 14px;
     vertical-align: middle;
-    background-color: var(--text-brown-2);
+    background-color: #462B2029;
 }
 
-/* CONTENTS - DESC */
 .wedding-block__descs {
     width: 100%;
     margin-top: 18.5px;
@@ -497,7 +506,7 @@
     font-size: 16px;
     font-weight: 400;
     line-height: 25px;
-    color: var(--text-brown-2);
+    color: #462B20;
     opacity: 0;
     text-align: center;
 }
@@ -521,9 +530,10 @@
 .wedding-divider {
     width: 160px;
     height: 1px;
-    background-color: var(--text-brown-2);
+    background-color: #FFF9F5;
 }
 
+/* wedding image */
 .wedding-img {
     position: absolute;
     display: block;
@@ -558,11 +568,11 @@
     top: 710px;
 }
 
-/* =================================================================================
-============================Layout cho section Mobile===============================
-===================================================================================== */
+/* =========================================
+    6. RESPONSIVE
+========================================= */
 
-
+/* mobile view < 759px */
 @media (max-width: 759px) {
     /* RESPONSIVE SECTION BIKE */
     .sec-bike {
@@ -874,7 +884,7 @@
     .wedding-highlight__line {
         flex: 0 0 99px;
         height: 1px;
-        background-color: #F3EAE5;
+        background-color: #FFF9F5;
     }
 
     .wedding-highlight__text {
@@ -959,6 +969,7 @@
     }
 }
 
+/* tablet view 760px - 1281px */
 @media (min-width: 760px) and (max-width: 1281px) {
     .sec-bike {
         display: flex;
@@ -1059,6 +1070,7 @@
     }
 }
 
+/* laptop view 1282px - 1439px */
 @media (min-width: 1282px) and (max-width: 1439px) {
     .sec-bike {
         padding-left: 64px;
@@ -1080,6 +1092,7 @@
     }
 }
 
+/* small mobile view < 359px */
 @media (max-width: 359px) {
     .sec-bike,
     .sec-chair,
